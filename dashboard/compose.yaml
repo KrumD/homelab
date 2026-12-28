@@ -1,0 +1,14 @@
+# Entwurf, noch nicht im Betrieb.
+# Home Assistant sammelt die Daten für das Dashboard. Der Bildschirm zeigt es im Vollbild an.
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12
+    container_name: homeassistant
+    restart: unless-stopped
+    # Im Netz des Geräts, damit Home Assistant andere Geräte im Haus findet. Erreichbar unter Port 8123.
+    network_mode: host
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./daten:/config
+      - /etc/localtime:/etc/localtime:ro

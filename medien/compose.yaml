@@ -1,0 +1,17 @@
+# Entwurf, noch nicht im Betrieb.
+# Jellyfin spielt eigene Videos und Musik im Browser, am Fernseher und auf dem Handy ab.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    restart: unless-stopped
+    user: "${BENUTZER_ID:-1000}:${GRUPPEN_ID:-1000}"
+    ports:
+      - "${LAN_IP:?fehlt in .env}:8096:8096/tcp"
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./daten/einstellungen:/config
+      - ./daten/zwischenspeicher:/cache
+      # Nur lesend: Jellyfin kann keine Datei verändern oder löschen.
+      - "${MEDIEN:?fehlt in .env}:/medien:ro"

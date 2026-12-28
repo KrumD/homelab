@@ -1,0 +1,17 @@
+# Entwurf, noch nicht im Betrieb.
+# AdGuard Home beantwortet die DNS-Anfragen im Heimnetz und lässt Werbe- und Tracking-Adressen ins Leere laufen.
+services:
+  adguard:
+    image: adguard/adguardhome:v0.107.79
+    container_name: adguard
+    restart: unless-stopped
+    # Nur im Heimnetz erreichbar: Alle Ports hängen an der festen Adresse des Geräts, nicht an 0.0.0.0.
+    ports:
+      - "${LAN_IP:?fehlt in .env}:53:53/tcp"
+      - "${LAN_IP}:53:53/udp"
+      # Oberfläche. Im Einrichtungsassistenten den Port 3000 beibehalten, sonst wechselt sie auf Port 80.
+      - "${LAN_IP}:3000:3000/tcp"
+    volumes:
+      - ./daten/arbeit:/opt/adguardhome/work
+      - ./daten/einstellungen:/opt/adguardhome/conf
+# Verteilt AdGuard später auch die Adressen (DHCP), braucht der Container statt der Ports „network_mode: host“.
