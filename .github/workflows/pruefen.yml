@@ -1,0 +1,16 @@
+name: Entwürfe prüfen
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck pruefen.sh
+      - run: ./pruefen.sh
